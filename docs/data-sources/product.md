@@ -35,5 +35,15 @@ output "vm_regions" {
 - `category` (String) Catalog category. Null when the product has none.
 - `active` (Boolean) Whether the product is active in the catalog.
 - `usable_for` (List of String) What the product can be used for, for example `compute` and `k8s`. Null when the catalog does not say.
-- `available_regions` (List of String) Region slugs where the product's backend is offered.
+- `available_regions` (List of String) Region slugs where the product's backend is offered. For a server product (VPS and app hosting), the locations closed for new VPS orders are left out; they are listed in `unavailable_regions`.
 - `plan_skus` (List of String) SKUs of the product's visible plans (each one works with `rarecloud_catalog_plan`).
+- `unavailable_regions` (Attributes List) Server products (VPS and app hosting) only: the regions the product's backend serves that are closed for new VPS orders, each with `slug`, `note` and `reason`. An order naming one is refused with that reason. Empty when none is closed; null for every other product. (see [below for nested schema](#nestedatt--unavailable_regions))
+
+<a id="nestedatt--unavailable_regions"></a>
+### Nested Schema for `unavailable_regions`
+
+Read-Only:
+
+- `slug` (String) Region slug, for example `hong-kong-hk`.
+- `note` (String) Short label for the region, for example `Sold out`.
+- `reason` (String) Why new orders there are refused: the message an order naming the region gets.

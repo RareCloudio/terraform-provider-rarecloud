@@ -35,6 +35,6 @@ output "os_slugs" {
 
 Read-Only:
 
-- `slug` (String) Template slug (the value to order with).
+- `slug` (String) Template slug, for example `ubuntu-24.04-x86_64` or `windows-2022-scsi-virtio`: the value to order the product with. The API refuses an OS the product does not list.
 - `display_name` (String) Human-readable name, for example `Ubuntu`.
 - `version` (String) Version label, for example `24.04 LTS`. Null when the template has none.
